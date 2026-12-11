@@ -16,7 +16,8 @@
     "production": {},
     "testflight": {
       "ios": {
-        "appleTeamId": "BP639V9A2F"
+        "appleTeamId": "BP639V9A2F",
+        "ascAppId": "6846198355"
       }
     }
   }
