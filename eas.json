@@ -6,9 +6,18 @@
   "build": {
     "production": {
       "autoIncrement": true
+    },
+    "testflight": {
+      "extends": "production",
+      "distribution": "store"
     }
   },
   "submit": {
-    "production": {}
+    "production": {},
+    "testflight": {
+      "ios": {
+        "appleTeamId": "BP639V9A2F"
+      }
+    }
   }
 }

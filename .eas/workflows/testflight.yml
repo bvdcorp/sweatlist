@@ -12,7 +12,7 @@ jobs:
     type: build
     params:
       platform: ios
-      profile: production
+      profile: testflight
 
   submit_ios:
     name: Send to TestFlight
@@ -20,4 +20,4 @@ jobs:
     needs: [build_ios]
     params:
       build_id: ${{ needs.build_ios.outputs.build_id }}
-      profile: production
+      profile: testflight
