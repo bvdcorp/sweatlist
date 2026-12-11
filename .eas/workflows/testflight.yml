@@ -1,0 +1,23 @@
+# Builds the iOS app on Expo's servers and sends it to TestFlight.
+# Run it by hand from the project's Workflows page on expo.dev.
+# Needs: iOS signing credentials and the App Store Connect connection set up for this project.
+name: Build and send to TestFlight
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_ios:
+    name: Build iOS
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  submit_ios:
+    name: Send to TestFlight
+    type: submit
+    needs: [build_ios]
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: production

@@ -22,6 +22,8 @@ export interface AppState {
   rankedAt: Record<string, number>;
   wantToTry: string[];
   following: string[];
+  /** Has the user been through the welcome page? */
+  welcomed: boolean;
 }
 
 const KEY = 'sweatlist/state/v1';
@@ -64,6 +66,7 @@ export function seedState(): AppState {
     rankedAt,
     wantToTry: ['knockout-box-burn'],
     following: ['dani'],
+    welcomed: false,
   };
 }
 
@@ -164,6 +167,13 @@ export function toggleFollow(instructorId: string) {
   set({ ...state, following: has ? state.following.filter((x) => x !== instructorId) : [...state.following, instructorId] });
 }
 
+/** Finish the welcome page: save the name and show the app. */
+export function finishWelcome(name: string) {
+  const trimmed = name.trim();
+  set({ ...state, name: trimmed || state.name, welcomed: true });
+}
+
+/** Back to the sample rankings. Keeps the user's name and skips the welcome page. */
 export function resetDemo() {
-  set(seedState());
+  set({ ...seedState(), name: state.name, welcomed: true });
 }

@@ -2,13 +2,13 @@
 // radius and font name so screens stay consistent.
 export const colors = {
   bg: '#FFFFFF',
-  primary: '#C2255C', // buttons, high scores, active tab (white text passes contrast)
-  deep: '#A51D4E', // pink text on blush
-  blush: '#FFF1F6', // soft card and chip fill
-  border: '#F6D9E4',
-  soft: '#F7A8C4', // mid scores, avatars
+  primary: '#D6336C', // buttons, high scores, active tab (white text 4.6:1, passes AA)
+  deep: '#B8285A', // pink text on blush
+  blush: '#FFF5F9', // soft card and chip fill
+  border: '#F9E1EA',
+  soft: '#F9B3CB', // mid scores, avatars
   softInk: '#5A1030', // text on soft pink
-  avatar: '#FFE0EC',
+  avatar: '#FFE7F0',
   ink: '#2B1A22',
   mute: '#7A5C68',
   grey: '#E9E1E5',

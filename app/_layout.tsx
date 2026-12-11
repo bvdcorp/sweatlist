@@ -9,11 +9,12 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
-import { hydrate, useHydrated } from '../src/state/store';
+import { hydrate, useAppState, useHydrated } from '../src/state/store';
 import { colors } from '../src/theme';
 
 export default function RootLayout() {
   const ready = useHydrated();
+  const { welcomed } = useAppState();
   const [fontsLoaded] = useFonts({ Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black });
 
   useEffect(() => {
@@ -27,11 +28,19 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="rank" options={{ presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="score" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-        <Stack.Screen name="recap" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
+        {/* First open shows the welcome page; after that, the app. */}
+        <Stack.Protected guard={!welcomed}>
+          <Stack.Screen name="welcome" />
+        </Stack.Protected>
+        <Stack.Protected guard={welcomed}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="rank" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="score" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+          <Stack.Screen name="recap" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="class/[id]" />
+          <Stack.Screen name="instructor/[id]" />
+        </Stack.Protected>
       </Stack>
     </>
   );

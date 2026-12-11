@@ -142,5 +142,19 @@ export const copy = {
     demoBody: 'Payments come later. Nothing was charged.',
   },
 
+  welcome: {
+    title: 'Rank every class you take',
+    body: 'Sweatlist is your list of workout classes and instructors, ranked by you and scored out of 10.',
+    points: [
+      { icon: 'swap-vertical', text: 'Rank a class in seconds: pick a vibe, then answer a few "which did you like more?" questions.' },
+      { icon: 'people', text: "See what your friends loved and what they want to try next." },
+      { icon: 'sparkles', text: 'Share your recap and your top classes.' },
+    ],
+    nameLabel: 'What should we call you?',
+    namePlaceholder: 'Your first name',
+    start: 'Get started',
+    demoNote: 'Studios and friends in this version are sample data.',
+  },
+
   common: { back: 'Back', close: 'Close', ok: 'OK' },
 };

@@ -4,6 +4,8 @@ Start each session from the current milestone. Newest decisions first; they over
 
 ## Decisions log
 
+- **2026-12-11 · Going straight to TestFlight (Expo Go dropped).** Brett wants a real build he and friends can install, set up like Not Tonight but fully separate: own Expo project, bundle ID `com.brettvandam.sweatlist`, own App Store Connect app (same Apple Developer account). `eas.json` (production profile, remote build numbers) and `.eas/workflows/testflight.yml` (manual run: iOS build, then submit to TestFlight) added. Expo docs say first-time iOS signing credentials are set up with `eas credentials` (CLI); route for that step still to confirm with Brett.
+- **2026-12-11 · Lighter pink + welcome page.** Primary #C2255C → #D6336C (white text 4.6:1, still AA), with deep/blush/border/soft/avatar lightened to match. New `app/welcome.tsx` shown on first open (asks for a first name); `welcomed` flag in state, gated with `Stack.Protected` in `app/_layout.tsx`. Reset demo keeps the name and skips the welcome page.
 - **2026-12-11 · v0 prototype built (cloud session).** Expo SDK 58 + Expo Router + TypeScript strict, mirroring `bvdcorp/not-tonight`. Mock Miami data, no backend. `npm install`, `EXPO_OFFLINE=1 npx expo install --fix`, `npx tsc --noEmit` (0 errors) and `npx expo export --platform ios` (bundles) pass. Not yet opened on a phone.
 - **Runs in Expo Go.** No native modules beyond what Expo Go ships (unlike Not Tonight's Screen Time library), so no dev build or Apple approval is needed to try it. Keep it that way until TestFlight.
 - **Cloud sessions can't reach `api.expo.dev`** (network allowlist), so `expo install` needs `EXPO_OFFLINE=1` and `eas update` can't run from here yet. Open question: publish via an EAS workflow from expo.dev, or allow Expo's hosts for the session.
@@ -25,11 +27,11 @@ Sweatlist is Beli for workout classes. You rank every class and instructor you t
 
 | Token | Value | Use |
 |---|---|---|
-| primary | #C2255C | buttons, high scores, active tab |
-| deep | #A51D4E | pink text on blush |
-| blush | #FFF1F6 | soft cards, chips |
-| border | #F6D9E4 | dividers, outlines |
-| soft | #F7A8C4 | mid scores, avatars |
+| primary | #D6336C | buttons, high scores, active tab |
+| deep | #B8285A | pink text on blush |
+| blush | #FFF5F9 | soft cards, chips |
+| border | #F9E1EA | dividers, outlines |
+| soft | #F9B3CB | mid scores, avatars |
 | ink / mute | #2B1A22 / #7A5C68 | text |
 
 Score bubble: primary for 8.5+, soft for 6–8.4, grey below 6. Touch targets 44px+.
@@ -45,6 +47,7 @@ Score bubble: primary for 8.5+, soft for 6–8.4, grey below 6. Touch targets 44
 
 | Path | What |
 |---|---|
+| `app/welcome.tsx` | First-open welcome page (name) |
 | `app/(tabs)/` | Home (`index`), Discover, Want to try (`saved`), You; custom tab bar with the center + button |
 | `app/rank.tsx` | Rank flow: pick → bucket → compare → `/score`. `?kind=class|instructor&id=` skips the pick step |
 | `app/score.tsx` | Score out of 10, position, neighbors, tags, "Now rank [instructor]" |
@@ -59,11 +62,11 @@ Score bubble: primary for 8.5+, soft for 6–8.4, grey below 6. Touch targets 44
 ## Milestones
 
 - [x] **M1 · Clickable prototype.** All 8 mockup screens, real ranking that updates lists, Home stats, recap and You. Mock data, local storage.
-- [ ] **M1 check:** open in Expo Go on Brett's iPhone, rank a class, see it on You and Home.
+- [ ] **M1 check:** install from TestFlight on Brett's iPhone, rank a class, see it on You and Home. (Was Expo Go; dropped 2026-12-11.)
 - [ ] **M2 · Accounts and shared data.** Supabase auth + tables (users, studios, instructors, classes, rankings, follows); friends' and community scores computed from real rankings.
 - [ ] **M3 · Real Miami data.** Studio and class entry by users and claimed studio profiles; check-in verification before ranking.
 - [ ] **M4 · Plus.** RevenueCat paywall (3-day trial), instructor alerts (push), taste match.
-- [ ] **M5 · TestFlight.** EAS build once Apple enrollment is done.
+- [ ] **M5 · TestFlight.** Moved up: first TestFlight build is now part of the M1 check. M5 = public TestFlight link for friends once the app is ready to share.
 
 ## Open questions
 
