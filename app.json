@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Sweatlist",
+    "slug": "sweatlist",
+    "scheme": "sweatlist",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.brettvandam.sweatlist",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": ["expo-router", "expo-font"]
+  }
+}
